@@ -40,6 +40,16 @@ h1{margin:0;font-size:clamp(34px,7vw,66px);font-weight:700;letter-spacing:-.055e
 .empty-icon{display:grid;place-items:center;width:48px;height:48px;margin-bottom:13px;border:1px solid var(--line);border-radius:14px;color:var(--accent);font-size:21px}
 .empty-library h3{margin:0;font-size:15px;font-weight:600}
 .empty-library p{max-width:340px;margin:8px 0 0;color:var(--muted);font-size:12px;line-height:1.6}
+
+.show-card{display:grid;grid-template-columns:190px 1fr;gap:22px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:15px;background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.show-art{display:grid;place-items:center;min-height:128px;border-radius:11px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--accent) 35%,transparent),transparent 58%),linear-gradient(145deg,#262626,#090909);color:#fff;font-size:22px;font-weight:800;letter-spacing:-.06em;text-align:center}
+.show-info h3{margin:0;font-size:22px;letter-spacing:-.04em}.show-info p{margin:8px 0 15px;color:var(--muted);font-size:12px;line-height:1.6}
+.episode-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-top:1px solid var(--line)}
+.episode-name{font-size:13px;font-weight:700}.episode-meta{margin-top:4px;color:var(--muted);font-size:11px}
+.drive-button{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:var(--text);color:var(--page-bg);font-size:10px;font-weight:800;letter-spacing:.1em;text-decoration:none;white-space:nowrap;transition:.2s}
+.drive-button:hover{transform:translateY(-2px);opacity:.85}
+@media(max-width:600px){.show-card{grid-template-columns:1fr;gap:15px}.show-art{min-height:145px}.episode-row{align-items:flex-start}.drive-button{min-height:36px;padding:0 12px}}
+
 @media(max-width:600px){.site-nav{top:max(12px,env(safe-area-inset-top));left:10px;gap:2px}.nav-link{padding:0 10px;font-size:9px}.header-actions{right:10px;top:max(10px,env(safe-area-inset-top));gap:6px}.account-link,.settings{height:38px}.settings{width:38px}.account-slot{min-width:38px;min-height:38px}main{width:calc(100% - 28px);padding-top:100px}.feature{margin-top:26px;border-radius:14px}.library-head{margin-top:30px}}
 </style>
 </head>
@@ -55,20 +65,25 @@ h1{margin:0;font-size:clamp(34px,7vw,66px);font-weight:700;letter-spacing:-.055e
 <main class="theme-content">
 <p class="eyebrow">YOUR LIBRARY</p>
 <h1>Media</h1>
-<p class="intro">A place for your shows, movies, and videos. Your library is waiting for its first title.</p>
-<section class="feature" aria-label="Featured media placeholder">
+<p class="intro">Your shows, movies, and videos — all in one place. Choose an episode to open it in Google Drive.</p>
+<section class="feature" aria-label="Featured show">
 <div class="feature-copy">
-<p class="eyebrow">NOW SHOWING</p>
-<h2>Your next watch starts here.</h2>
-<p>When your library is ready, featured titles will appear here. Pick something, get comfortable, and press play.</p>
+<p class="eyebrow">FIRST IN YOUR LIBRARY</p>
+<h2>South Park</h2>
+<p>Pick an episode below. Episodes open directly in Google Drive, where you can use Drive's video player.</p>
 </div>
 </section>
-<div class="library-head"><h2>Browse all</h2><span>0 TITLES</span></div>
-<section class="empty-library" aria-live="polite">
-<div>
-<div class="empty-icon" aria-hidden="true">▶</div>
-<h3>Your library is empty</h3>
-<p>There aren't any titles here yet. Media uploads and storage will be connected later.</p>
+<div class="library-head"><h2>Shows</h2><span>1 TITLE</span></div>
+<section class="show-card" aria-label="South Park">
+<div class="show-art">SOUTH<br>PARK</div>
+<div class="show-info">
+<p class="eyebrow">SERIES</p>
+<h3>South Park</h3>
+<p>Animated comedy series</p>
+<div class="episode-row">
+<div><div class="episode-name">S1 · E1</div><div class="episode-meta">Season 1, Episode 1</div></div>
+<a class="drive-button" href="https://drive.google.com/file/d/1O98X5-968ytNWyd9FO9FLn4FZZT0sDE3/view" target="_blank" rel="noopener noreferrer">WATCH IN DRIVE ↗</a>
+</div>
 </div>
 </section>
 </main>
