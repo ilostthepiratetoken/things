@@ -48,6 +48,22 @@ h1{margin:0;font-size:clamp(34px,7vw,66px);font-weight:700;letter-spacing:-.055e
 .episode-name{font-size:13px;font-weight:700}.episode-meta{margin-top:4px;color:var(--muted);font-size:11px}
 .drive-button{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:var(--text);color:var(--page-bg);font-size:10px;font-weight:800;letter-spacing:.1em;text-decoration:none;white-space:nowrap;transition:.2s}
 .drive-button:hover{transform:translateY(-2px);opacity:.85}
+
+/* Netflix-style show library */
+.show-card{display:grid;grid-template-columns:minmax(180px,260px) 1fr;gap:28px;align-items:center;padding:22px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--surface) 72%,transparent)}
+.show-poster{display:flex;align-items:flex-end;min-height:310px;padding:20px;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.82)),radial-gradient(ellipse at 50% 20%,#75cbd6 0 24%,#167f60 25% 47%,#182c36 48% 100%);color:#fff}
+.show-poster span{font-size:30px;font-weight:900;letter-spacing:-.07em;line-height:.88;text-shadow:0 2px 12px #000}
+.show-info h3{margin:0;font-size:clamp(25px,4vw,38px);letter-spacing:-.05em}
+.show-info .description{margin:9px 0 22px;color:var(--muted);font-size:13px;line-height:1.6}
+.season-label{display:block;margin-bottom:8px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.season-select{width:min(100%,240px);height:42px;padding:0 13px;border:1px solid var(--line);border-radius:7px;background:var(--page-bg);color:var(--text);font:inherit;font-size:13px}
+.episode-list{margin-top:22px;border-top:1px solid var(--line)}
+.episode-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text);transition:opacity .2s}
+.episode-row:hover{opacity:.72}
+.episode-copy{min-width:0}.episode-title{font-size:14px;font-weight:700}.episode-subtitle{margin-top:5px;color:var(--muted);font-size:11px}
+.episode-play{flex:none;padding:9px 15px;border:1px solid var(--line);border-radius:5px;font-size:10px;font-weight:800;letter-spacing:.12em}
+@media(max-width:650px){.show-card{grid-template-columns:1fr;gap:18px;padding:14px}.show-poster{min-height:230px}.show-info .description{margin-bottom:18px}.episode-row{padding:15px 0}}
+
 @media(max-width:600px){.show-card{grid-template-columns:1fr;gap:15px}.show-art{min-height:145px}.episode-row{align-items:flex-start}.drive-button{min-height:36px;padding:0 12px}}
 
 @media(max-width:600px){.site-nav{top:max(12px,env(safe-area-inset-top));left:10px;gap:2px}.nav-link{padding:0 10px;font-size:9px}.header-actions{right:10px;top:max(10px,env(safe-area-inset-top));gap:6px}.account-link,.settings{height:38px}.settings{width:38px}.account-slot{min-width:38px;min-height:38px}main{width:calc(100% - 28px);padding-top:100px}.feature{margin-top:26px;border-radius:14px}.library-head{margin-top:30px}}
