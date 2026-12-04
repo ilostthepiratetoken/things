@@ -67,6 +67,33 @@ h1{margin:0;font-size:clamp(34px,7vw,66px);font-weight:700;letter-spacing:-.055e
 @media(max-width:600px){.show-card{grid-template-columns:1fr;gap:15px}.show-art{min-height:145px}.episode-row{align-items:flex-start}.drive-button{min-height:36px;padding:0 12px}}
 
 @media(max-width:600px){.site-nav{top:max(12px,env(safe-area-inset-top));left:10px;gap:2px}.nav-link{padding:0 10px;font-size:9px}.header-actions{right:10px;top:max(10px,env(safe-area-inset-top));gap:6px}.account-link,.settings{height:38px}.settings{width:38px}.account-slot{min-width:38px;min-height:38px}main{width:calc(100% - 28px);padding-top:100px}.feature{margin-top:26px;border-radius:14px}.library-head{margin-top:30px}}
+
+/* South Park show page */
+.feature,.show-card,.empty-library{display:none!important}
+main.theme-content{width:min(1120px,calc(100% - 48px));padding-top:100px}
+.show-hero{position:relative;display:flex;align-items:flex-end;min-height:clamp(340px,48vw,520px);overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#102c30 url("https://images.paramount.tech/uri/mgid%3Aarc%3Aimageassetref%3Ashared.southpark.global%3A32b30e35-0428-4700-b9c3-7d09be85a389?gen=ntrn&quality=0.7") center 42%/cover no-repeat}
+.show-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.18) 78%),linear-gradient(0deg,rgba(0,0,0,.65),transparent 68%)}
+.show-hero-copy{position:relative;z-index:1;max-width:590px;padding:clamp(24px,5vw,54px);color:#fff}
+.show-hero-copy .eyebrow{color:#fff}
+.show-hero-copy h1{font-size:clamp(42px,8vw,76px);letter-spacing:-.06em}
+.show-summary{max-width:420px;margin:14px 0 22px;color:rgba(255,255,255,.85);font-size:14px;line-height:1.65}
+.primary-watch{display:inline-flex;align-items:center;min-height:42px;padding:0 19px;border-radius:5px;background:#fff;color:#111;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.08em}
+.show-details{margin-top:34px}
+.show-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.show-heading h2{margin:0;font-size:clamp(23px,4vw,34px);letter-spacing:-.045em}
+.season-control{display:grid;gap:7px;min-width:150px}
+.season-control span{color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.16em}
+.season-control select{height:40px;padding:0 34px 0 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text);font:inherit;font-size:12px}
+.episode-list{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.episode-row{display:flex;align-items:center;gap:15px;min-width:0;padding:19px 0;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none;transition:opacity .18s}
+.episode-row:hover{opacity:.68}
+.episode-number{display:grid;place-items:center;flex:none;width:42px;height:42px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:13px;font-weight:700}
+.episode-copy{flex:1;min-width:0}
+.episode-title{font-size:13px;font-weight:750}
+.episode-subtitle{margin-top:5px;color:var(--muted);font-size:10px}
+.episode-action{flex:none;padding:9px 12px;border:1px solid var(--line);border-radius:4px;font-size:9px;font-weight:800;letter-spacing:.13em}
+@media(max-width:650px){main.theme-content{width:calc(100% - 28px);padding-top:94px}.show-hero{min-height:360px;border-radius:13px;background-position:54% center}.show-hero-copy{padding:22px}.show-heading{align-items:flex-start;flex-direction:column}.season-control{width:100%}.season-control select{width:100%}.episode-list{grid-template-columns:1fr}.episode-row{padding:16px 0}}
+
 </style>
 </head>
 <body>
@@ -79,28 +106,48 @@ h1{margin:0;font-size:clamp(34px,7vw,66px);font-weight:700;letter-spacing:-.055e
 <a class="settings" href="settings.html" aria-label="Settings" title="Settings">⚙</a>
 </header>
 <main class="theme-content">
-<p class="eyebrow">YOUR LIBRARY</p>
-<h1>Media</h1>
-<p class="intro">Your shows, movies, and videos — all in one place. Choose an episode to open it in Google Drive.</p>
-<section class="feature" aria-label="Featured show">
-<div class="feature-copy">
-<p class="eyebrow">FIRST IN YOUR LIBRARY</p>
-<h2>South Park</h2>
-<p>Pick an episode below. Episodes open directly in Google Drive, where you can use Drive's video player.</p>
-</div>
+<section class="show-hero" aria-label="South Park">
+  <div class="show-hero-shade"></div>
+  <div class="show-hero-copy">
+    <p class="eyebrow">SERIES</p>
+    <h1>South Park</h1>
+    <p class="show-summary">Four boys. One small Colorado town. Absolutely no shortage of trouble.</p>
+    <a class="primary-watch" href="#episodes">Browse episodes</a>
+  </div>
 </section>
-<div class="library-head"><h2>Shows</h2><span>1 TITLE</span></div>
-<section class="show-card" aria-label="South Park">
-<div class="show-art">SOUTH<br>PARK</div>
-<div class="show-info">
-<p class="eyebrow">SERIES</p>
-<h3>South Park</h3>
-<p>Animated comedy series</p>
-<div class="episode-row">
-<div><div class="episode-name">S1 · E1</div><div class="episode-meta">Season 1, Episode 1</div></div>
-<a class="drive-button" href="https://drive.google.com/file/d/1O98X5-968ytNWyd9FO9FLn4FZZT0sDE3/view" target="_blank" rel="noopener noreferrer">WATCH IN DRIVE ↗</a>
-</div>
-</div>
+
+<section class="show-details" id="episodes">
+  <div class="show-heading">
+    <div>
+      <p class="eyebrow">NOW IN YOUR LIBRARY</p>
+      <h2>South Park</h2>
+    </div>
+    <label class="season-control">
+      <span>SEASON</span>
+      <select id="season-select" aria-label="Select season">
+        <option value="1">Season 1</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="episode-list" id="season-1">
+    <a class="episode-row" href="https://drive.google.com/file/d/1O98X5-968ytNWyd9FO9FLn4FZZT0sDE3/view" target="_blank" rel="noopener noreferrer">
+      <div class="episode-number">01</div>
+      <div class="episode-copy">
+        <div class="episode-title">Episode 1</div>
+        <div class="episode-subtitle">Season 1 · Episode 1</div>
+      </div>
+      <span class="episode-action">WATCH</span>
+    </a>
+    <a class="episode-row" href="https://drive.google.com/file/d/1_eh1tIp-R1F0CKdsFxYf-XXYVyWtzfrn/view" target="_blank" rel="noopener noreferrer">
+      <div class="episode-number">02</div>
+      <div class="episode-copy">
+        <div class="episode-title">Episode 2</div>
+        <div class="episode-subtitle">Season 1 · Episode 2</div>
+      </div>
+      <span class="episode-action">WATCH</span>
+    </a>
+  </div>
 </section>
 </main>
 </body>
