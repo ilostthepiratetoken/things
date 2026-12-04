@@ -3,7 +3,7 @@
     const started = Date.now();
     const check = () => {
       if (window.Clerk) return resolve(window.Clerk);
-      if (Date.now() - started > 15000) return reject(new Error("Clerk did not load. Check the Clerk script tags and allowed domains."));
+      if (Date.now() - started > 15000) return reject(new Error("Clerk did not load. Check the Clerk script and allowed domain."));
       setTimeout(check, 100);
     };
     check();
@@ -12,94 +12,70 @@
   async function waitForClerkUI() {
     const started = Date.now();
     while (!window.__internal_ClerkUICtor) {
-      if (Date.now() - started > 12000) {
-        throw new Error("Clerk's sign-up/sign-in UI bundle did not load. Safari may be blocking the Clerk UI script.");
-      }
+      if (Date.now() - started > 12000) throw new Error("Clerk sign-in UI did not load. Check Safari content blockers.");
       await new Promise(resolve => setTimeout(resolve, 100));
     }
     return window.__internal_ClerkUICtor;
   }
 
   async function start() {
-    const authRootAtStart = document.getElementById("account-auth-root");
-    if (authRootAtStart) authRootAtStart.textContent = "Loading account...";
     try {
       const Clerk = await waitForClerk();
       const ClerkUI = await waitForClerkUI();
       await Clerk.load({ ui: { ClerkUI } });
 
-      const accountLinks = document.querySelectorAll(".account-link, .account-home");
-      const userButtons = document.querySelectorAll(".account-user-button");
+      const page = location.pathname.split("/").pop() || "index.html";
+      const isHome = page === "index.html";
+      const isAccount = page === "account.html";
       const authRoot = document.getElementById("account-auth-root");
       const profile = document.getElementById("account-profile");
-      const authError = document.getElementById("account-error");
       const nameForm = document.getElementById("display-name-form");
       const nameInput = document.getElementById("display-name");
       const nameStatus = document.getElementById("display-name-status");
-      let mountedUserButtons = new WeakSet();
-      let mountedAuthMode = null;
-      const accountPath = window.location.pathname;
-      const signInUrl = accountPath + "#/sign-in";
-      const signUpUrl = accountPath + "#/sign-up";
-
-      function mountAuthForCurrentRoute() {
-        if (!authRoot || Clerk.user) return;
-        const wantsSignUp = window.location.hash.startsWith("#/sign-up");
-        const mode = wantsSignUp ? "sign-up" : "sign-in";
-        if (mountedAuthMode === mode) return;
-        if (mountedAuthMode === "sign-up") Clerk.unmountSignUp(authRoot);
-        if (mountedAuthMode === "sign-in") Clerk.unmountSignIn(authRoot);
-        authRoot.replaceChildren();
-        const redirectUrl = new URL("games.html", window.location.href).href;
-        if (wantsSignUp) {
-          Clerk.mountSignUp(authRoot, {
-            routing: "hash",
-            signInUrl,
-            signInFallbackRedirectUrl: signInUrl,
-            fallbackRedirectUrl: redirectUrl,
-            forceRedirectUrl: redirectUrl
-          });
-        } else {
-          Clerk.mountSignIn(authRoot, {
-            routing: "hash",
-            signUpUrl,
-            signUpFallbackRedirectUrl: signUpUrl,
-            fallbackRedirectUrl: redirectUrl,
-            forceRedirectUrl: redirectUrl
-          });
-        }
-        mountedAuthMode = mode;
-      }
+      let authMounted = false;
+      const gamesUrl = new URL("games.html", location.href).href;
 
       function showUser(user) {
-        accountLinks.forEach(el => el.style.display = user ? "none" : "");
-        userButtons.forEach(el => {
-          el.style.display = user ? "block" : "none";
-          if (user && !mountedUserButtons.has(el)) {
-            Clerk.mountUserButton(el);
-            mountedUserButtons.add(el);
-          }
-        });
-
+        if (isHome) {
+          if (user) location.replace(gamesUrl);
+          return;
+        }
+        if (!isAccount && !user) {
+          location.replace(new URL("index.html", location.href).href);
+          return;
+        }
         if (!authRoot) return;
+
         if (user) {
           authRoot.hidden = true;
           if (profile) profile.hidden = false;
-          const username = user.username ? "@" + user.username : "your account";
           const status = document.getElementById("account-status");
-          if (status) status.textContent = "Signed in as " + username;
+          if (status) status.textContent = "Signed in as " + (user.username ? "@" + user.username : "your account");
           if (nameInput && document.activeElement !== nameInput) {
             nameInput.value = (user.unsafeMetadata && user.unsafeMetadata.displayName) || user.username || "";
           }
         } else {
           if (profile) profile.hidden = true;
           authRoot.hidden = false;
-          mountAuthForCurrentRoute();
+          if (!authMounted) {
+            authRoot.replaceChildren();
+            Clerk.mountSignIn(authRoot, {
+              routing: "hash",
+              fallbackRedirectUrl: gamesUrl,
+              forceRedirectUrl: gamesUrl,
+              appearance: {
+                elements: {
+                  footerAction: { display: "none" },
+                  footerActionLink: { display: "none" }
+                }
+              }
+            });
+            authMounted = true;
+          }
         }
       }
 
       Clerk.addListener(({ user }) => showUser(user));
-      window.addEventListener("hashchange", mountAuthForCurrentRoute);
       showUser(Clerk.user);
 
       if (nameForm) {
@@ -127,15 +103,13 @@
       console.error("Account system error:", error);
       const authRoot = document.getElementById("account-auth-root");
       if (authRoot) {
-        const message = error?.message || "Unknown loading error.";
-        authRoot.textContent = "Account form couldn't load: " + message + " Try refreshing the page. If it keeps happening, check Safari content blockers for this site.";
-        authRoot.style.display = "block";
+        authRoot.textContent = "Login couldn't load. Refresh the page and check Safari content blockers if it keeps happening.";
+        authRoot.style.display = "grid";
         authRoot.style.minHeight = "100px";
-        authRoot.style.alignItems = "center";
+        authRoot.style.placeItems = "center";
         authRoot.style.padding = "16px";
         authRoot.style.color = "var(--muted)";
         authRoot.style.fontSize = "13px";
-        authRoot.style.lineHeight = "1.5";
       }
     }
   }
