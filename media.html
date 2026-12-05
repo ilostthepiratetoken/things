@@ -129,6 +129,10 @@ main.theme-content{width:min(1120px,calc(100% - 48px));padding-top:112px}
 .episode-action{flex:none;padding:9px 12px;border:1px solid var(--line);border-radius:4px;font-size:9px;font-weight:800;letter-spacing:.13em}
 @media(max-width:650px){main.theme-content{width:calc(100% - 28px);padding-top:100px}.show-tile{flex-basis:155px}.tile-art{min-height:220px}.show-hero{min-height:360px;border-radius:13px;background-position:54% center}.show-hero-copy{padding:22px}.show-heading{align-items:flex-start;flex-direction:column}.season-control{width:100%}.season-control select{width:100%}.episode-list{grid-template-columns:1fr}.episode-row{padding:16px 0}}
 
+
+.rick-tile-art{background-image:linear-gradient(180deg,rgba(0,0,0,.02) 35%,rgba(0,0,0,.82)),url("https://image.tmdb.org/t/p/original/7lFNvbgD2EjQBnOrxszvQ3xnkMH.jpg");background-position:center;background-size:cover}
+.rick-hero{background-image:url("https://image.tmdb.org/t/p/original/kbXJ0ITNyCT2vpG9TOpeI8s5Vhl.jpg");background-position:center 35%;background-size:cover}
+
 </style>
 </head>
 <body>
@@ -145,11 +149,16 @@ main.theme-content{width:min(1120px,calc(100% - 48px));padding-top:112px}
   <p class="eyebrow">YOUR LIBRARY</p>
   <h1>Media</h1>
   <p class="intro">Browse your shows and choose what to watch.</p>
-  <div class="library-head"><h2>TV Shows</h2><span>1 TITLE</span></div>
+  <div class="library-head"><h2>TV Shows</h2><span>2 TITLES</span></div>
   <div class="show-shelf" aria-label="Browse shows">
     <button class="show-tile" id="open-south-park" type="button" aria-label="Open South Park">
       <span class="tile-art"><span class="tile-title">SOUTH<br>PARK</span></span>
       <span class="tile-name">South Park</span>
+      <span class="tile-meta">Series</span>
+    </button>
+    <button class="show-tile" id="open-rick-morty" type="button" aria-label="Open Rick and Morty">
+      <span class="tile-art rick-tile-art"><span class="tile-title">RICK AND<br>MORTY</span></span>
+      <span class="tile-name">Rick and Morty</span>
       <span class="tile-meta">Series</span>
     </button>
   </div>
@@ -183,20 +192,52 @@ main.theme-content{width:min(1120px,calc(100% - 48px));padding-top:112px}
     </div>
   </section>
 </section>
+
+<section id="rick-morty-details" class="show-details" hidden>
+  <button class="back-to-shows" id="back-from-rick" type="button">BACK TO SHOWS</button>
+  <section class="show-hero rick-hero" aria-label="Rick and Morty">
+    <div class="show-hero-shade"></div>
+    <div class="show-hero-copy">
+      <p class="eyebrow">SERIES</p>
+      <h1>Rick and Morty</h1>
+      <p class="show-summary">A genius inventor and his anxious grandson travel through strange dimensions and even stranger situations.</p>
+    </div>
+  </section>
+  <section class="show-details-content">
+    <div class="show-heading">
+      <div><p class="eyebrow">NOW IN YOUR LIBRARY</p><h2>Episodes</h2></div>
+      <label class="season-control">
+        <span>SEASON</span>
+        <select aria-label="Select season"><option value="1">Season 1</option></select>
+      </label>
+    </div>
+    <div class="episode-list">
+      <a class="episode-row" href="https://drive.google.com/file/d/1d6HCYkRy5JNRi64-oLtOhLCpZKLWtOJc/view" target="_blank" rel="noopener noreferrer"><span class="episode-number">01</span><span class="episode-copy"><span class="episode-title">Pilot</span><span class="episode-subtitle">Season 1 · Episode 1</span></span><span class="episode-action">WATCH</span></a>
+    </div>
+  </section>
+</section>
 </main>
 <script>
 (() => {
   const browser = document.getElementById('show-browser');
-  const details = document.getElementById('south-park-details');
-  document.getElementById('open-south-park').addEventListener('click', () => {
-    browser.hidden = true;
-    details.hidden = false;
-    window.scrollTo({top: 0, behavior: 'smooth'});
-  });
-  document.getElementById('back-to-shows').addEventListener('click', () => {
-    details.hidden = true;
-    browser.hidden = false;
-    window.scrollTo({top: 0, behavior: 'smooth'});
+  const views = [
+    {open:'open-south-park', back:'back-to-shows', view:'south-park-details'},
+    {open:'open-rick-morty', back:'back-from-rick', view:'rick-morty-details'}
+  ];
+  views.forEach(item => {
+    const open = document.getElementById(item.open);
+    const back = document.getElementById(item.back);
+    const view = document.getElementById(item.view);
+    open.addEventListener('click', () => {
+      browser.hidden = true;
+      views.forEach(other => document.getElementById(other.view).hidden = other.view !== item.view);
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+    back.addEventListener('click', () => {
+      view.hidden = true;
+      browser.hidden = false;
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
   });
 })();
 </script>
