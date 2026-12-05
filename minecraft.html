@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000">
+<title>Minecraft</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#fff;font-family:system-ui,sans-serif}
+#loading{position:fixed;inset:0;display:grid;place-content:center;text-align:center;gap:12px;padding:24px;background:#000}
+#loading strong{font-size:18px;letter-spacing:.08em}#loading span{color:#999;font-size:13px}
+#game{display:none;border:0;width:100%;height:100%;background:#000}
+</style>
+</head>
+<body>
+<div id="loading"><strong>LOADING MINECRAFT</strong><span id="status">Preparing game files…</span></div>
+<iframe id="game" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write" allowfullscreen></iframe>
+<script>
+(async()=>{
+ const status=document.getElementById('status');
+ try{
+  status.textContent='Downloading game…';
+  const response=await fetch('https://raw.githubusercontent.com/ilostthepiratetoken/things/main/Eaglercraft_1.12_WASM_Offline_Download.html.txt');
+  if(!response.ok) throw new Error('Could not load game files ('+response.status+').');
+  const source=await response.text();
+  status.textContent='Starting Minecraft…';
+  const blob=new Blob([source],{type:'text/html'});
+  const url=URL.createObjectURL(blob);
+  const frame=document.getElementById('game');
+  frame.src=url;
+  frame.style.display='block';
+  document.getElementById('loading').style.display='none';
+ }catch(error){
+  status.textContent=error.message+' Please refresh and try again.';
+ }
+})();
+</script>
+</body>
+</html>
