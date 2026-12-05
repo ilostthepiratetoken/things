@@ -94,6 +94,41 @@ main.theme-content{width:min(1120px,calc(100% - 48px));padding-top:100px}
 .episode-action{flex:none;padding:9px 12px;border:1px solid var(--line);border-radius:4px;font-size:9px;font-weight:800;letter-spacing:.13em}
 @media(max-width:650px){main.theme-content{width:calc(100% - 28px);padding-top:94px}.show-hero{min-height:360px;border-radius:13px;background-position:54% center}.show-hero-copy{padding:22px}.show-heading{align-items:flex-start;flex-direction:column}.season-control{width:100%}.season-control select{width:100%}.episode-list{grid-template-columns:1fr}.episode-row{padding:16px 0}}
 
+
+/* Browse-first show library and horizontal show carousel */
+[hidden]{display:none!important}
+main.theme-content{width:min(1120px,calc(100% - 48px));padding-top:112px}
+.show-shelf{display:flex;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin}
+.show-tile{display:flex;flex:0 0 clamp(155px,22vw,220px);flex-direction:column;gap:8px;padding:0;border:0;background:transparent;color:var(--text);text-align:left;cursor:pointer;scroll-snap-align:start}
+.tile-art{position:relative;display:flex;align-items:flex-end;min-height:clamp(210px,30vw,290px);padding:17px;overflow:hidden;border:1px solid var(--line);border-radius:9px;background:linear-gradient(180deg,rgba(0,0,0,.02) 35%,rgba(0,0,0,.82)),url("https://images.paramount.tech/uri/mgid%3Aarc%3Aimageassetref%3Ashared.southpark.global%3A32b30e35-0428-4700-b9c3-7d09be85a389?gen=ntrn&quality=0.7") center/cover,#174b50;transition:transform .2s,border-color .2s}
+.show-tile:hover .tile-art{transform:scale(1.025);border-color:var(--accent)}
+.tile-title{color:white;font-size:clamp(23px,3vw,31px);font-weight:950;letter-spacing:-.07em;line-height:.85;text-shadow:0 2px 12px #000}
+.tile-name{font-size:14px;font-weight:750}
+.tile-meta{color:var(--muted);font-size:11px}
+.show-details{padding-top:0}
+.back-to-shows{margin:0 0 18px;padding:10px 14px;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--text);font-size:10px;font-weight:800;letter-spacing:.13em;cursor:pointer}
+.show-hero{position:relative;display:flex;align-items:flex-end;min-height:clamp(340px,48vw,520px);overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#102c30 url("https://images.paramount.tech/uri/mgid%3Aarc%3Aimageassetref%3Ashared.southpark.global%3A32b30e35-0428-4700-b9c3-7d09be85a389?gen=ntrn&quality=0.7") center 42%/cover no-repeat}
+.show-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.18) 78%),linear-gradient(0deg,rgba(0,0,0,.65),transparent 68%)}
+.show-hero-copy{position:relative;z-index:1;max-width:590px;padding:clamp(24px,5vw,54px);color:#fff}
+.show-hero-copy .eyebrow{color:#fff}
+.show-hero-copy h1{font-size:clamp(42px,8vw,76px);letter-spacing:-.06em}
+.show-summary{max-width:420px;margin:14px 0 0;color:rgba(255,255,255,.85);font-size:14px;line-height:1.65}
+.show-details-content{margin-top:34px}
+.show-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.show-heading h2{margin:0;font-size:clamp(23px,4vw,34px);letter-spacing:-.045em}
+.season-control{display:grid;gap:7px;min-width:150px}
+.season-control span{color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.16em}
+.season-control select{height:40px;padding:0 34px 0 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text);font:inherit;font-size:12px}
+.episode-list{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.episode-row{display:flex;align-items:center;gap:15px;min-width:0;padding:19px 0;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none;transition:opacity .18s}
+.episode-row:hover{opacity:.68}
+.episode-number{display:grid;place-items:center;flex:none;width:42px;height:42px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:13px;font-weight:700}
+.episode-copy{display:flex;flex:1;min-width:0;flex-direction:column}
+.episode-title{font-size:13px;font-weight:750}
+.episode-subtitle{margin-top:5px;color:var(--muted);font-size:10px}
+.episode-action{flex:none;padding:9px 12px;border:1px solid var(--line);border-radius:4px;font-size:9px;font-weight:800;letter-spacing:.13em}
+@media(max-width:650px){main.theme-content{width:calc(100% - 28px);padding-top:100px}.show-tile{flex-basis:155px}.tile-art{min-height:220px}.show-hero{min-height:360px;border-radius:13px;background-position:54% center}.show-hero-copy{padding:22px}.show-heading{align-items:flex-start;flex-direction:column}.season-control{width:100%}.season-control select{width:100%}.episode-list{grid-template-columns:1fr}.episode-row{padding:16px 0}}
+
 </style>
 </head>
 <body>
@@ -106,65 +141,64 @@ main.theme-content{width:min(1120px,calc(100% - 48px));padding-top:100px}
 <a class="settings" href="settings.html" aria-label="Settings" title="Settings">⚙</a>
 </header>
 <main class="theme-content">
-<section class="show-hero" aria-label="South Park">
-  <div class="show-hero-shade"></div>
-  <div class="show-hero-copy">
-    <p class="eyebrow">SERIES</p>
-    <h1>South Park</h1>
-    <p class="show-summary">Four boys. One small Colorado town. Absolutely no shortage of trouble.</p>
-    <a class="primary-watch" href="#episodes">Browse episodes</a>
+<section id="show-browser" class="show-browser">
+  <p class="eyebrow">YOUR LIBRARY</p>
+  <h1>Media</h1>
+  <p class="intro">Browse your shows and choose what to watch.</p>
+  <div class="library-head"><h2>TV Shows</h2><span>1 TITLE</span></div>
+  <div class="show-shelf" aria-label="Browse shows">
+    <button class="show-tile" id="open-south-park" type="button" aria-label="Open South Park">
+      <span class="tile-art"><span class="tile-title">SOUTH<br>PARK</span></span>
+      <span class="tile-name">South Park</span>
+      <span class="tile-meta">Series</span>
+    </button>
   </div>
 </section>
 
-<section class="show-details" id="episodes">
-  <div class="show-heading">
-    <div>
-      <p class="eyebrow">NOW IN YOUR LIBRARY</p>
-      <h2>South Park</h2>
+<section id="south-park-details" class="show-details" hidden>
+  <button class="back-to-shows" id="back-to-shows" type="button">BACK TO SHOWS</button>
+  <section class="show-hero" aria-label="South Park">
+    <div class="show-hero-shade"></div>
+    <div class="show-hero-copy">
+      <p class="eyebrow">SERIES</p>
+      <h1>South Park</h1>
+      <p class="show-summary">Four boys. One small Colorado town. Absolutely no shortage of trouble.</p>
     </div>
-    <label class="season-control">
-      <span>SEASON</span>
-      <select id="season-select" aria-label="Select season">
-        <option value="1">Season 1</option>
-      </select>
-    </label>
-  </div>
-
-  <div class="episode-list" id="season-1">
-    <a class="episode-row" href="https://drive.google.com/file/d/1O98X5-968ytNWyd9FO9FLn4FZZT0sDE3/view" target="_blank" rel="noopener noreferrer">
-      <div class="episode-number">01</div>
-      <div class="episode-copy">
-        <div class="episode-title">Episode 1</div>
-        <div class="episode-subtitle">Season 1 · Episode 1</div>
-      </div>
-      <span class="episode-action">WATCH</span>
-    </a>
-    <a class="episode-row" href="https://drive.google.com/file/d/1_eh1tIp-R1F0CKdsFxYf-XXYVyWtzfrn/view" target="_blank" rel="noopener noreferrer">
-      <div class="episode-number">02</div>
-      <div class="episode-copy">
-        <div class="episode-title">Episode 2</div>
-        <div class="episode-subtitle">Season 1 · Episode 2</div>
-      </div>
-      <span class="episode-action">WATCH</span>
-    </a>
-    <a class="episode-row" href="https://drive.google.com/file/d/1Z8xtNy3tBdRtolm9iFc-aHcP0_dtHvJE/view" target="_blank" rel="noopener noreferrer">
-      <div class="episode-number">03</div>
-      <div class="episode-copy">
-        <div class="episode-title">Episode 3</div>
-        <div class="episode-subtitle">Season 1 · Episode 3</div>
-      </div>
-      <span class="episode-action">WATCH</span>
-    </a>
-    <a class="episode-row" href="https://drive.google.com/file/d/1sO4sXmOk9CXSRfrD30ZpDB4ZP2msf8SB/view" target="_blank" rel="noopener noreferrer">
-      <div class="episode-number">04</div>
-      <div class="episode-copy">
-        <div class="episode-title">Episode 4</div>
-        <div class="episode-subtitle">Season 1 · Episode 4</div>
-      </div>
-      <span class="episode-action">WATCH</span>
-    </a>
-  </div>
+  </section>
+  <section class="show-details-content" id="episodes">
+    <div class="show-heading">
+      <div><p class="eyebrow">NOW IN YOUR LIBRARY</p><h2>Episodes</h2></div>
+      <label class="season-control">
+        <span>SEASON</span>
+        <select id="season-select" aria-label="Select season">
+          <option value="1">Season 1</option>
+        </select>
+      </label>
+    </div>
+    <div class="episode-list" id="season-1">
+      <a class="episode-row" href="https://drive.google.com/file/d/1O98X5-968ytNWyd9FO9FLn4FZZT0sDE3/view" target="_blank" rel="noopener noreferrer"><span class="episode-number">01</span><span class="episode-copy"><span class="episode-title">Episode 1</span><span class="episode-subtitle">Season 1 · Episode 1</span></span><span class="episode-action">WATCH</span></a>
+      <a class="episode-row" href="https://drive.google.com/file/d/1_eh1tIp-R1F0CKdsFxYf-XXYVyWtzfrn/view" target="_blank" rel="noopener noreferrer"><span class="episode-number">02</span><span class="episode-copy"><span class="episode-title">Episode 2</span><span class="episode-subtitle">Season 1 · Episode 2</span></span><span class="episode-action">WATCH</span></a>
+      <a class="episode-row" href="https://drive.google.com/file/d/1Z8xtNy3tBdRtolm9iFc-aHcP0_dtHvJE/view" target="_blank" rel="noopener noreferrer"><span class="episode-number">03</span><span class="episode-copy"><span class="episode-title">Episode 3</span><span class="episode-subtitle">Season 1 · Episode 3</span></span><span class="episode-action">WATCH</span></a>
+      <a class="episode-row" href="https://drive.google.com/file/d/1sO4sXmOk9CXSRfrD30ZpDB4ZP2msf8SB/view" target="_blank" rel="noopener noreferrer"><span class="episode-number">04</span><span class="episode-copy"><span class="episode-title">Episode 4</span><span class="episode-subtitle">Season 1 · Episode 4</span></span><span class="episode-action">WATCH</span></a>
+    </div>
+  </section>
 </section>
 </main>
+<script>
+(() => {
+  const browser = document.getElementById('show-browser');
+  const details = document.getElementById('south-park-details');
+  document.getElementById('open-south-park').addEventListener('click', () => {
+    browser.hidden = true;
+    details.hidden = false;
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+  document.getElementById('back-to-shows').addEventListener('click', () => {
+    details.hidden = true;
+    browser.hidden = false;
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+})();
+</script>
 </body>
 </html>
